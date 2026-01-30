@@ -3,6 +3,7 @@ import json
 import glob                                                                                                          
 from pathlib import Path                                                                                             
                                                                                                                       
+
 def extract_key_metrics(row):  
     """Flattens nested metrics from Rally results."""  
     metrics = {} 
@@ -19,6 +20,7 @@ def extract_key_metrics(row):
                     metric_suffix = 'mean' if key == 'mean' else f"p{key.split('_')[0]}" 
                     metrics[f'{task_name}_latency_{metric_suffix}'] = val 
     return pd.Series(metrics)  
+
 
 def load_rally_data(data_dir_path): 
     """Scans directory for JSONs and returns a clean DataFrame.""" 
